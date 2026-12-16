@@ -1,7 +1,7 @@
 {
   "plugin_id": "xy_reverse",
   "name": "底层调试与内存分析探针 (Native Debug & Memory Inspector)",
-  "version": "0.54.0",
+  "version": "0.56.0",
   "group": "Reverse",
   "group_icon": "🔬",
   "description": "提供进程注入挂载、导出函数远程调用、系统句柄释放、虚拟/物理DMA内存读写与特征码扫描等专家级底层逆向与诊断能力",
@@ -23,7 +23,9 @@
         "hook",
         "附加进程",
         "进程注入",
-        "动态库"
+        "动态库",
+        "DLL注入",
+        "frida"
       ],
       "fields": [
         {
@@ -79,13 +81,53 @@
           "description": "可选的附加启动参数"
         }
       ],
-      "output_type": "string"
+      "output_type": "string",
+      "aliases": [
+        "附加进程",
+        "进程附加",
+        "注入进程",
+        "DLL注入",
+        "附加到进程",
+        "挂钩进程",
+        "Hook进程",
+        "附加行程",
+        "行程附加",
+        "注入行程",
+        "掛鉤行程",
+        "附加到行程",
+        "attach process",
+        "inject process",
+        "dll injection",
+        "attach to process",
+        "hook process",
+        "inject dll",
+        "frida attach",
+        "プロセスアタッチ",
+        "プロセス注入",
+        "DLLインジェクション",
+        "プロセスにアタッチ",
+        "フックプロセス",
+        "프로세스 연결",
+        "프로세스 삽입",
+        "DLL 주입",
+        "프로세스에 연결",
+        "후킹 프로세스",
+        "an prozess anhängen",
+        "prozess injizieren",
+        "dll injektion",
+        "an prozess anfügen",
+        "attacher au processus",
+        "injecter dans le processus",
+        "injection dll",
+        "accrocher le processus"
+      ]
     },
     {
       "tag": "CallMethod",
       "display_name": "调用导出方法 (CallMethod)",
       "icon": "⚡",
       "platforms": "All",
+      "requires_admin": true,
       "description": "调用目标进程加载模块中的指定导出函数并获取执行结果",
       "keywords": [
         "reverse",
@@ -95,7 +137,14 @@
         "call",
         "export",
         "调用方法",
-        "导出函数"
+        "导出函数",
+        "函数调用",
+        "API调用",
+        "call_method",
+        "frida",
+        "dll",
+        "win32",
+        "native"
       ],
       "fields": [
         {
@@ -156,13 +205,52 @@
           "description": "底层函数调用约定"
         }
       ],
-      "output_type": "Mixed"
+      "output_type": "Mixed",
+      "aliases": [
+        "调用方法",
+        "函数调用",
+        "执行方法",
+        "调用成员函数",
+        "API调用",
+        "原生调用",
+        "执行函数",
+        "呼叫方法",
+        "函式呼叫",
+        "執行方法",
+        "呼叫成員函式",
+        "API呼叫",
+        "執行函式",
+        "call method",
+        "invoke method",
+        "call function",
+        "execute method",
+        "invoke api",
+        "native call",
+        "run function",
+        "メソッド呼び出し",
+        "関数呼び出し",
+        "メソッド実行",
+        "API呼び出し",
+        "메서드 호출",
+        "함수 호출",
+        "메서드 실행",
+        "API 호출",
+        "methode aufrufen",
+        "funktion aufrufen",
+        "methode ausführen",
+        "api aufrufen",
+        "appeler la méthode",
+        "invoquer la méthode",
+        "exécuter la fonction",
+        "appeler api"
+      ]
     },
     {
       "tag": "CloseHandle",
       "display_name": "关闭系统句柄 (CloseHandle)",
       "icon": "🔒",
       "platforms": "All",
+      "requires_admin": true,
       "description": "释放已打开的系统资源句柄，保证系统稳定运行",
       "keywords": [
         "reverse",
@@ -171,7 +259,11 @@
         "close",
         "release",
         "关闭句柄",
-        "释放句柄"
+        "释放句柄",
+        "关闭handle",
+        "close_handle",
+        "release_handle",
+        "free_handle"
       ],
       "fields": [
         {
@@ -217,13 +309,40 @@
           "description": "关联的可执行程序文件（可选）"
         }
       ],
-      "output_type": "bool"
+      "output_type": "bool",
+      "aliases": [
+        "关闭系统句柄",
+        "释放句柄",
+        "释放内核句柄",
+        "关闭句柄",
+        "關閉系統控制代碼",
+        "釋放控制代碼",
+        "釋放核心控制代碼",
+        "關閉控制代碼",
+        "close handle",
+        "release handle",
+        "free handle",
+        "close system handle",
+        "ハンドルを闭じる",
+        "ハンドル解放",
+        "システムハンドル解放",
+        "핸들 닫기",
+        "핸들 해제",
+        "시스템 핸들 닫기",
+        "handle schließen",
+        "handle freigeben",
+        "system-handle schließen",
+        "fermer le handle",
+        "libérer le handle",
+        "fermer le descripteur"
+      ]
     },
     {
       "tag": "ReadMemory",
       "display_name": "读取进程内存 (ReadMemory)",
       "icon": "🧠",
       "platforms": "All",
+      "requires_admin": true,
       "description": "读取目标软件进程或模块内存地址中的数据，支持多种数据类型与偏移链解析",
       "keywords": [
         "reverse",
@@ -232,7 +351,12 @@
         "read",
         "process",
         "读取内存",
-        "内存读取"
+        "内存读取",
+        "读内存",
+        "ReadMemory",
+        "pointer",
+        "memflow",
+        "frida"
       ],
       "fields": [
         {
@@ -337,13 +461,32 @@
           "description": "可选的外部物理直连通道配置 (PCIe DMA)"
         }
       ],
-      "output_type": "Mixed"
+      "output_type": "Mixed",
+      "aliases": [
+        "读取内存",
+        "读内存",
+        "内存读取",
+        "指针读取",
+        "讀取記憶體",
+        "讀記憶體",
+        "記憶體讀取",
+        "read memory",
+        "memory read",
+        "read pointer",
+        "メモリ読み取り",
+        "メモリリード",
+        "메모리 읽기",
+        "포인터 읽기",
+        "speicher lesen",
+        "lire la mémoire"
+      ]
     },
     {
       "tag": "SearchMemory",
       "display_name": "搜索内存特征码 (SearchMemory)",
       "icon": "🔎",
       "platforms": "All",
+      "requires_admin": true,
       "description": "在目标软件进程或模块内存中检索特定的特征码或字节序列",
       "keywords": [
         "reverse",
@@ -354,7 +497,14 @@
         "aob",
         "pattern",
         "内存搜索",
-        "特征码检索"
+        "特征码检索",
+        "搜索内存",
+        "特征码",
+        "AOB",
+        "Pattern",
+        "SearchMemory",
+        "memflow",
+        "frida"
       ],
       "fields": [
         {
@@ -452,7 +602,30 @@
           "description": "可选的外部物理直连通道配置 (PCIe DMA)"
         }
       ],
-      "output_type": "Mixed"
+      "output_type": "Mixed",
+      "aliases": [
+        "内存搜索",
+        "特征码搜索",
+        "内存扫描",
+        "AOB搜索",
+        "記憶體搜尋",
+        "特徵碼搜尋",
+        "記憶體掃描",
+        "search memory",
+        "pattern scan",
+        "memory search",
+        "aob scan",
+        "メモリ検索",
+        "パターン検索",
+        "メモリスキャン",
+        "메모리 검색",
+        "패턴 스캔",
+        "메모리 스캔",
+        "speicher durchsuchen",
+        "mustersuche im memory",
+        "recherche en mémoire",
+        "scanner la mémoire"
+      ]
     },
     {
       "tag": "WriteMemory",
@@ -468,7 +641,13 @@
         "write",
         "process",
         "写入内存",
-        "修改内存"
+        "修改内存",
+        "写内存",
+        "内存写入",
+        "WriteMemory",
+        "patch",
+        "memflow",
+        "frida"
       ],
       "fields": [
         {
@@ -582,7 +761,32 @@
           "description": "可选的外部物理直连通道配置 (PCIe DMA)"
         }
       ],
-      "output_type": "bool"
+      "output_type": "bool",
+      "aliases": [
+        "写入内存",
+        "写内存",
+        "内存写入",
+        "内存修改",
+        "指针写入",
+        "寫入記憶體",
+        "寫記憶體",
+        "記憶體寫入",
+        "記憶體修改",
+        "write memory",
+        "memory write",
+        "patch memory",
+        "modify memory",
+        "メモリ書き込み",
+        "メモリ変更",
+        "パッチ",
+        "메모리 쓰기",
+        "메모리 수정",
+        "패치",
+        "speicher schreiben",
+        "speicher modifizieren",
+        "écrire en mémoire",
+        "modifier la mémoire"
+      ]
     }
   ]
 }

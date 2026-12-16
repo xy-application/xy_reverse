@@ -1,6 +1,6 @@
 # 🔬 底层调试与内存分析探针套件 (Native Debug & Memory Inspector)
 
-[![Plugin Version](https://img.shields.io/badge/version-0.54.0-blue.svg)](manifest.json)
+[![Plugin Version](https://img.shields.io/badge/version-0.56.0-blue.svg)](manifest.json)
 [![Group](https://img.shields.io/badge/group-Reverse-purple.svg)](#)
 [![Platform](https://img.shields.io/badge/platform-All-green.svg)](#)
 [![License](https://img.shields.io/badge/license-Freeware-brightgreen.svg)](#)
