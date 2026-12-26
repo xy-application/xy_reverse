@@ -1,7 +1,7 @@
 {
   "plugin_id": "xy_reverse",
   "name": "底层调试与内存分析探针 (Native Debug & Memory Inspector)",
-  "version": "0.56.0",
+  "version": "0.57.0",
   "group": "Reverse",
   "group_icon": "🔬",
   "description": "提供进程注入挂载、导出函数远程调用、系统句柄释放、虚拟/物理DMA内存读写与特征码扫描等专家级底层逆向与诊断能力",
