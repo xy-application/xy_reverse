@@ -1,7 +1,7 @@
 {
   "plugin_id": "xy_reverse",
   "name": "底层调试与内存分析探针 (Native Debug & Memory Inspector)",
-  "version": "0.57.0",
+  "version": "0.57.1",
   "group": "Reverse",
   "group_icon": "🔬",
   "description": "提供进程注入挂载、导出函数远程调用、系统句柄释放、虚拟/物理DMA内存读写与特征码扫描等专家级底层逆向与诊断能力",
@@ -573,6 +573,49 @@
           "default_value": "",
           "presets": [],
           "description": "完整机器指令长度（可选）"
+        },
+        {
+          "name": "expect_unique",
+          "display_name": "校验唯一命中",
+          "intrinsic_type": "String",
+          "group": "高级定位",
+          "is_advanced": true,
+          "default_type": "string",
+          "default_value": "false",
+          "presets": [
+            "false",
+            "true"
+          ],
+          "description": "启用后若匹配到超过 1 处地址则报错，防止特征码碰撞导致误定位"
+        },
+        {
+          "name": "match_index",
+          "display_name": "命中序号",
+          "intrinsic_type": "String",
+          "group": "高级定位",
+          "is_advanced": true,
+          "default_type": "string",
+          "default_value": "0",
+          "presets": [
+            "0",
+            "1",
+            "2"
+          ],
+          "description": "单命中模式下选取第 N 个匹配项（从 0 开始）"
+        },
+        {
+          "name": "format_module_offset",
+          "display_name": "输出模块偏移",
+          "intrinsic_type": "String",
+          "group": "高级定位",
+          "is_advanced": true,
+          "default_type": "string",
+          "default_value": "false",
+          "presets": [
+            "false",
+            "true"
+          ],
+          "description": "优先以 module+0xOFFSET 形式输出命中地址（模块外回退为十六进制绝对地址）"
         },
         {
           "name": "backend",

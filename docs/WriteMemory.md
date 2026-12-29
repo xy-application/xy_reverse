@@ -60,7 +60,7 @@
 ```json
 {
   "tag": "WriteMemory",
-  "app": "game.exe",
+  "app": "target.exe",
   "backend": "auto",
   "address": "0x7FF700100000",
   "data_type": "i32",
@@ -74,7 +74,7 @@
 ```json
 {
   "tag": "WriteMemory",
-  "app": "game.exe",
+  "app": "target.exe",
   "backend": "auto",
   "address": "0x7FF700100000",
   "data_type": "struct: { hp: i32, mp: i32, x: f32, y: f32 }",

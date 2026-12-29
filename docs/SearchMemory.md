@@ -51,7 +51,7 @@
 ```json
 {
   "tag": "SearchMemory",
-  "app": "game.exe",
+  "app": "target.exe",
   "backend": "auto",
   "pattern": "48 89 5C 24 ?? 57 48 83 EC",
   "module": "",
